@@ -49,7 +49,7 @@ RUN cd dashboard && \
 #      copy — a stale const there silently re-installs the old binary),
 #   2. refresh the checksums below and `pinnedSHA256` in installer.go,
 #   3. re-run `make scout-cpu` / `make scout-cuda` before any prod push.
-FROM alpine:3.24 AS cloudflared
+FROM alpine:3.25 AS cloudflared
 ARG TARGETARCH
 ARG CLOUDFLARED_VERSION=2026.7.3
 # SHA-256 of the release artifact, per arch. Cloudflare publishes no checksum
@@ -73,7 +73,7 @@ RUN case "${TARGETARCH}" in \
 # ngrok ships a single static binary via its equinox CDN stable channel.
 # The tunnel is OFF by default; this only bundles the binary so operators
 # can pick ngrok from the dashboard without rebuilding.
-FROM alpine:3.24 AS ngrok
+FROM alpine:3.25 AS ngrok
 ARG TARGETARCH
 ARG NGROK_CHANNEL=v3-stable
 RUN apk add --no-cache curl ca-certificates tar

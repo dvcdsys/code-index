@@ -68,7 +68,7 @@ RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build \
 # full note in server/Dockerfile; when bumping, update BOTH Dockerfiles, the
 # checksum below, and `cloudflaredVersion` + `pinnedSHA256` in
 # internal/tunnels/installer.go, then re-run `make scout-cuda`.
-FROM --platform=linux/amd64 alpine:3.24 AS cloudflared
+FROM --platform=linux/amd64 alpine:3.25 AS cloudflared
 ARG CLOUDFLARED_VERSION=2026.7.3
 # SHA-256 of cloudflared-linux-amd64 for the pinned version. Cloudflare
 # publishes no checksum file, so this is computed from the downloaded asset —
@@ -83,7 +83,7 @@ RUN curl -fsSL \
 
 # ── Stage 1c: fetch the ngrok agent (Managed Tunnels — ngrok provider) ─────
 # Single static amd64 binary from ngrok's equinox CDN stable channel.
-FROM --platform=linux/amd64 alpine:3.24 AS ngrok
+FROM --platform=linux/amd64 alpine:3.25 AS ngrok
 ARG NGROK_CHANNEL=v3-stable
 RUN apk add --no-cache curl ca-certificates tar
 RUN curl -fsSL \
