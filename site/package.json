@@ -20,7 +20,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.1.2",
-    "vite": "^8.1.4",
+    "vite": "^8.4.6",
     "wrangler": "^4.114.0"
   }
 }
